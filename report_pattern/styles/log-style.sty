@@ -1,5 +1,13 @@
+\usepackage{iftex}
+\ifPDFTeX
 \usepackage[utf8]{inputenc}
-\usepackage[T2B]{fontenc}
+\usepackage[T2A]{fontenc}
+\else
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\fi
 \usepackage[english,russian]{babel}
 
 \frenchspacing
@@ -20,11 +28,7 @@
 
 \usepackage{listings}
 \usepackage{alltt}
-\usepackage{csquotes}
-\DeclareQuoteStyle{russian}
-	{\guillemotleft}{\guillemotright}[0.025em]
-	{\quotedblbase}{\textquotedblleft}
-\ExecuteQuoteOptions{style=russian}
+\providecommand{\enquote}[1]{<<#1>>}
 
 \usepackage{graphicx}
 
